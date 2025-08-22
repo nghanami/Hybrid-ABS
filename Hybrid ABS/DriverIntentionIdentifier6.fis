@@ -1,0 +1,51 @@
+[System]
+Name='DriverIntentionIdentifier6'
+Type='mamdani'
+Version=2.0
+NumInputs=2
+NumOutputs=1
+NumRules=10
+AndMethod='min'
+OrMethod='max'
+ImpMethod='min'
+AggMethod='max'
+DefuzzMethod='centroid'
+
+[Input1]
+Name='Pedal_Displacement'
+Range=[0 20]
+NumMFs=4
+MF1='zero':'trapmf',[0 0 0.05291 0.05291]
+MF2='M':'trapmf',[8.182 10 17.27 18.18]
+MF3='L':'trapmf',[17.49 18.4 20.21 20.21]
+MF4='Sm':'trapmf',[0.1587 0.1587 8.288 10.11]
+
+[Input2]
+Name='Change_Rate'
+Range=[0 22]
+NumMFs=3
+MF1='Sm':'trapmf',[0 0 7 7]
+MF2='M':'trapmf',[7 7 14 14]
+MF3='L':'trapmf',[14 14 22 22]
+
+[Output1]
+Name='Requested_Torque'
+Range=[0 1500]
+NumMFs=5
+MF1='zero':'zmf',[0 0.01]
+MF2='Sm':'pimf',[0 0 300 400]
+MF3='M':'pimf',[300 400 700 800]
+MF4='L':'pimf',[700 800 1200 1300]
+MF5='Emergency':'pimf',[1200 1300 1500 1500]
+
+[Rules]
+1 0, 1 (1) : 1
+4 1, 2 (1) : 1
+4 2, 2 (1) : 1
+4 3, 3 (1) : 1
+2 1, 3 (1) : 1
+2 2, 3 (1) : 1
+2 3, 4 (1) : 1
+3 1, 4 (1) : 1
+3 2, 4 (1) : 1
+3 3, 5 (1) : 1
